@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Doses Odontológicas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 10px;
+      background-color: #f8f8f8;
+    }
+    h1 { text-align: center; color: #2c3e50; }
+    label { display: block; margin-top: 10px; }
+    input, select, button {
+      margin-top: 5px;
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #ecf0f1;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculadora de Doses Odontológicas</h1>
+
+  <label for="peso">Peso do paciente (kg):</label>
+  <input type="number" id="peso" step="0.1" placeholder="Ex: 25">
+
+  <label for="medicamento">Selecione o medicamento:</label>
+  <select id="medicamento">
+    <optgroup label="Analgésicos / Antipiréticos">
+      <option value="paracetamol">Paracetamol 200 mg/mL</option>
+      <option value="dipirona">Dipirona 500 mg/mL</option>
+      <option value="ibuprofeno50">Ibuprofeno 50 mg/mL</option>
+      <option value="ibuprofeno100">Ibuprofeno 100 mg/mL</option>
+    </optgroup>
+    <optgroup label="Antibióticos">
+      <option value="amoxicilina250">Amoxicilina 250 mg/5mL</option>
+      <option value="amoxicilina+clav">Amoxicilina + Clavulanato 250/62,5 mg/5mL</option>
+    </optgroup>
+    <optgroup label="Anestésicos">
+      <option value="lidocaina">Lidocaína 2%</option>
+      <option value="articaina">Articaína 4%</option>
+    </optgroup>
+  </select>
+
+  <button onclick="calcular()">Calcular Dose</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function calcular() {
+      let peso = parseFloat(document.getElementById("peso").value);
+      let med = document.getElementById("medicamento").value;
+      let res = "";
+
+      if (!peso || peso <= 0) {
+        res = "Digite um peso válido.";
+        document.getElementById("resultado").innerText = res;
+        return;
+      }
+
+      switch(med) {
+        // Analgésicos
+        case "paracetamol":
+          let dosePar = peso * 15;
+          if (dosePar > 750) dosePar = 750;
+          res = Paracetamol: ${dosePar.toFixed(0)} mg por dose (intervalo 6h).;
+          break;
+        case "dipirona":
+          let doseDip = peso * 20;
+          if (doseDip > 1000) doseDip = 1000;
+          res = Dipirona: ${doseDip.toFixed(0)} mg por dose (intervalo 6-8h).;
+          break;
+        case "ibuprofeno50":
+          let doseIbu50 = peso * 10;
+          if (doseIbu50 > 400) doseIbu50 = 400;
+          let mlIbu50 = doseIbu50 / 50;
+          res = Ibuprofeno 50 mg/mL: ${doseIbu50.toFixed(0)} mg ≈ ${mlIbu50.toFixed(1)} mL por dose (intervalo 6-8h).;
+          break;
+        case "ibuprofeno100":
+          let doseIbu100 = peso * 10;
+          if (doseIbu100 > 400) doseIbu100 = 400;
+          let mlIbu100 = doseIbu100 / 100;
+          res = Ibuprofeno 100 mg/mL: ${doseIbu100.toFixed(0)} mg ≈ ${mlIbu100.toFixed(1)} mL por dose (intervalo 6-8h).;
+          break;
+
+        // Antibióticos
+        case "amoxicilina250":
+          let doseAmox = peso * 50;
+          if (doseAmox > 3000) doseAmox = 3000;
+          let mlAmox = doseAmox / (250/5);
+          res = Amoxicilina 250 mg/5mL: ${doseAmox.toFixed(0)} mg ≈ ${mlAmox.toFixed(1)} mL por dose (intervalo 8h).;
+          break;
+        case "amoxicilina+clav":
+          let doseAmoxClav = peso * 50;
+          if (doseAmoxClav > 3000) doseAmoxClav = 3000;
+          let mlAmoxClav = doseAmoxClav / (250/5);
+          res = Amoxicilina + Clavulanato: ${doseAmoxClav.toFixed(0)} mg ≈ ${mlAmoxClav.toFixed(1)} mL por dose (intervalo 8h).;
+          break;
+
+        // Anestésicos
+        case "lidocaina":
+          let doseLido = peso * 4.4;
+          if (doseLido > 300) doseLido = 300;
+          let mlLido = doseLido / 20;
+          let tubetesLido = mlLido / 1.8;
+          res = Lidocaína 2%: ${doseLido.toFixed(0)} mg ≈ ${mlLido.toFixed(1)} mL ≈ ${tubetesLido.toFixed(1)} tubetes.;
+          break;
+        case "articaina":
+          let doseArti = peso * 7;
+          if (doseArti > 500) doseArti = 500;
+          let mlArti = doseArti / 40;
+          let tubetesArti = mlArti / 1.8;
+          res = Articaína 4%: ${doseArti.toFixed(0)} mg ≈ ${mlArti.toFixed(1)} mL ≈ ${tubetesArti.toFixed(1)} tubetes.;
+          break;
+
+        default:
+          res = "Medicamento não encontrado.";
+      }
+
+      document.getElementById("resultado").innerText = res;
+    }
+  </script>
+</body>
+</html>
